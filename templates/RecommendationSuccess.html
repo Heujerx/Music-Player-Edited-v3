@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="Success">Submission completed!</h2>
+
+<div>
+    <h3>Your Music Information</h3>
+    <p><strong>Name :</strong> {{ name }}</p>
+    <p><strong>Email :</strong> {{ email }}</p>
+    <p><strong>Genre :</strong> {{ genre }}</p>
+    <p><strong>Artist :</strong> {{ artist }}</p>
+    <p><strong>Song :</strong> {{ song }}</p>
+</div>
+
+<a href="{{ url_for('Recommendations')}}">Submit more songs for me!</a>
+{% endblock %}

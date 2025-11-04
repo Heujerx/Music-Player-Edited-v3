@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeremiah's Week 9 Pointcheck</title>
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='style.css')}}">
+
+</head>
+<body>
+  <header> 
+    <h1>ListenwithHeu</h1>
+  </header>
+
+  <nav>
+    <a href="{{ url_for('Home')}}">Home</a>
+    <a href="{{ url_for('Music')}}">Music</a>
+    <a href="{{ url_for('About')}}">About</a>
+    <a href="{{ url_for('Recommendations')}}">Recommendations</a>
+    <a href="{{ url_for('Admin_recommendations')}}">Submissions</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

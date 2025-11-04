@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Recommendation{% endblock %}
+
+{% block content %}
+<h1>Edit Recommendation</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    <label>Name:</label><br>
+    <input type="text" name="name" value="{{ recommendation.name }}" required><br><br>
+
+    <label>Genre:</label><br>
+    <input type="text" name="genre" value="{{ recommendation.genre }}" required><br><br>
+
+    <label>Artist:</label><br>
+    <input type="text" name="artist" value="{{ recommendation.artist }}" required><br><br>
+
+    <label>Song:</label><br>
+    <input type="text" name="song" value="{{ recommendation.song }}" required><br><br>
+
+    <button type="submit">Update</button>
+    <a href="{{ url_for('Admin_recommendations') }}">Cancel</a>
+</form>
+{% endblock %}

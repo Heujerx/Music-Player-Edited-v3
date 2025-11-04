@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommendations Page{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Recommendations</h1>
+</header>
+
+<p>If you could recommend one song for me to hear, what would it be?</p>
+
+{% if error %}
+<p class='error'>{{ error }}</p>
+{% endif %}
+
+<form action="{{ url_for('Recommendations') }}" method="POST">
+    <div>
+        <label for='name'>Name *:</label>
+        <input type='text' id='name' name='name' required>
+    </div>
+    <div>
+        <label for="email">Email *:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <div>
+        <label for='genre'>Genre *:</label>
+        <select id='genre' name="genre" required>
+            <option value="">What is the Genre of music?</option>
+            <option value="Rock">Rock / Alternative</option>
+            <option value="Electronic">Electronic / House</option>
+            <option value="Pop">Pop</option>
+            <option value="R&B">R&B</option>
+            <option value="Hip-Hop">Hip-Hop / Rap</option>
+            <option value="Jazz">Jazz</option>
+            <option value="Country">Country</option>
+            <option value="Indie">Indie</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+    <div>
+        <label for="artist" class="form-label">Artist *:</label>
+        <textarea class="form-control" id="artist" name="artist" rows="3" required placeholder="Who is the artist?"></textarea>
+    </div>
+
+    <div>
+        <label for="song" class="form-label">Song *:</label>
+        <textarea class="form-control" id="song" name="song" rows="3" required placeholder="Name of the song?"></textarea>
+    </div>
+
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}
